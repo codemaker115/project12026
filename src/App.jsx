@@ -4,6 +4,7 @@ export default function Home() {
 
     const [bodyWeight, setbw] = useState(''); //to allow us to control the user input if needed
     const bwAsNumber = Number(bodyWeight); //to hold the input as an a number, runs every re-render/maninpulation/edit...
+    const weightClass = setWeightClass(bwAsNumber); 
     //... state change
 
     return (
@@ -16,11 +17,14 @@ export default function Home() {
                 type="number"
             />lbs
         </label>
+    
+
+        <p>Your wc is: {weightClass} </p>
 
         <h3>Please Select Your Lift Of Choice</h3>
-        <Squat></Squat> 
-        <Bench></Bench>
-        <Deadlift></Deadlift>
+        <Squat bodyWeightx={bwAsNumber}/>
+        <Bench bodyWeightx={bwAsNumber}/>
+        <Deadlift bodyWeightx={bwAsNumber}/>
 
 
 
@@ -31,7 +35,7 @@ export default function Home() {
     )
 }
 
-function Squat(){
+function Squat({bodyWeightx}){
     const [view, setView] = useState(false); 
     const[lift, setLift] = useState('');
     const liftAsNumber = Number(lift); 
@@ -55,23 +59,60 @@ function Squat(){
         </label>
         }
 
-        {view && liftAsNumber > 100 && <p>You can squat over 100 lbs!!</p>}
+        {view && liftAsNumber > 100 && <p>You can squat over 100 lbs!! and your weight class is: {bodyWeightx}</p>}
+
 
 
         </>
-
-
     );
 }
 
-function Bench(){
+function Bench({bodyWeightx}){
     return(
         <button>Bench</button>
     );
 }
-function Deadlift(){
+
+function Deadlift({bodyWeightx}){
 
     return(
         <button>Deadlift</button>
     );
+}
+
+function CompareAgainst({lift, weigthClass}){
+
+}
+
+function setWeightClass(UserBodyWeight){  //notice no {} for simple function param in this instance
+    {/* 8 total ipf weigth classes
+        59, 66, 74, 83, 93, 105, 120, 120+ kg weight classes
+        */}
+
+    const forlbs = 2.20462;     
+    if(UserBodyWeight < 59 * forlbs){ 
+        return 59; 
+    }
+    else if(UserBodyWeight <  66 * forlbs){
+        return 66;  //> 105 kgs = 120 kg weight class 
+    }
+    else if(UserBodyWeight < 74 * forlbs){
+        return 74; 
+    }
+    else if(UserBodyWeight < 83 * forlbs){
+        return 83;
+    }
+    else if(UserBodyWeight < 93 * forlbs){
+        return 93; 
+    }
+    else if(UserBodyWeight < 105 * forlbs){
+        return 105;
+    }
+    else if(UserBodyWeight < 120 * forlbs){
+        return 120;
+    }
+    else if(UserBodyWeight > 120){
+        return 121;
+    }
+    else return 0; 
 }
