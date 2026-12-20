@@ -18,11 +18,11 @@ export default function Home() {
             />lbs
         </label>
     
-
-        <p>Your wc is: {weightClass} </p>
+        {/*pure*/}
+        <p>You're in the {weightClass} lbs weight class!</p>
 
         <h3>Please Select Your Lift Of Choice</h3>
-        <Squat bodyWeightx={bwAsNumber}/>
+        <Squat WeightClassInput={weightClass}/>
         <Bench bodyWeightx={bwAsNumber}/>
         <Deadlift bodyWeightx={bwAsNumber}/>
 
@@ -35,10 +35,12 @@ export default function Home() {
     )
 }
 
-function Squat({bodyWeightx}){
+function Squat({WeightClassInput}){
     const [view, setView] = useState(false); 
     const[lift, setLift] = useState('');
     const liftAsNumber = Number(lift); 
+
+    let WRPercent = 0;
 
     function handleClickS(){
         setView(!view); //notice we did not do a simple toggle, since v = !v will not persist and more
@@ -59,7 +61,10 @@ function Squat({bodyWeightx}){
         </label>
         }
 
-        {view && liftAsNumber > 100 && <p>You can squat over 100 lbs!! and your weight class is: {bodyWeightx}</p>}
+        {/*temporary workspace for % display*/} 
+
+        {view && liftAsNumber > 0 && <p>You can squat over 100 lbs!! and your weight class is: {WeightClassInput}</p>}
+        {view &&  liftAsNumber / 530.21 > .75 && <p>Your lift is over 75% of the WR for the {WeightClassInput} lbs weight class. It is: {liftAsNumber / 530.21 * 100}%</p>}
 
 
 
@@ -88,31 +93,40 @@ function setWeightClass(UserBodyWeight){  //notice no {} for simple function par
     {/* 8 total ipf weigth classes
         59, 66, 74, 83, 93, 105, 120, 120+ kg weight classes
         */}
+    
+    let temp = 0;
 
     const forlbs = 2.20462;     
     if(UserBodyWeight < 59 * forlbs){ 
-        return 59; 
+        temp = 59 * forlbs; //doing this here to not have to do it every single time a weight class is displayed
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight <  66 * forlbs){
-        return 66;  //> 105 kgs = 120 kg weight class 
+        temp = 66 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight < 74 * forlbs){
-        return 74; 
+        temp = 74 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight < 83 * forlbs){
-        return 83;
+        temp = 83 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight < 93 * forlbs){
-        return 93; 
+        temp = 93 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight < 105 * forlbs){
-        return 105;
+        temp = 105 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight < 120 * forlbs){
-        return 120;
+        temp = 120 * forlbs; 
+        return Math.trunc(temp * 100) / 100;
     }
     else if(UserBodyWeight > 120){
-        return 121;
+        return 300;
     }
     else return 0; 
 }
