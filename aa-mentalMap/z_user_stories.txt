@@ -1,0 +1,4 @@
+as a user I should be able to select from the squat, bench, or deadlift options DONE
+
+as a user, after I have selcted my option, I should be able to input my lift, so that I can see what% of the WR for my weight class I have chipped away at DONE (for one case)
+
