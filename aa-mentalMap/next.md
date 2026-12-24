@@ -1,10 +1,14 @@
+fix the weight class SHW weight class display in the deadlift and squat, should be dummy easy (< 5 mins)
+
+Assert everything is in relatively good order for now before continuing and push to git.
 
 
-consider how to comppare the userLift and WR to cmp on a % of the wr
+aftr that: consider adding features or something else for the user. 
 
-Get the WR for the 131 weigth class Squat as a number, 
-compare and store the users percent against that as a decimal number (no need to round),
-display the % against WR in any case
-if users percent of WRLift > 75%, display the message 
-if users lift > WR lift, display congrats
-... 
+
+
+
+
+Later: 
+
+after that then you may take a birds eye view and see whats needed, maybe a simple test or three? Then deploy it on render, it should take no more than 5 minutes to deploy
