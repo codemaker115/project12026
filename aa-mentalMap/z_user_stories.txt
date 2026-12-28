@@ -1,4 +1,7 @@
+some user stories are below: 
+
 as a user I should be able to select from the squat, bench, or deadlift options DONE
 
-as a user, after I have selcted my option, I should be able to input my lift, so that I can see what% of the WR for my weight class I have chipped away at DONE (for one case)
+as a user, after I have selcted my option, I should be able to input my lift, so that I can see what% of the WR for my weight class I have chipped away at DONE
 
+as a lifter, if my lift is 90% or more of the WR, then I should get a message to see my progress
