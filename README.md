@@ -9,7 +9,7 @@ Live Link: https://project12026.onrender.com
 
 See reactFeaturesLearned.txt to see what I learned.
 
-first push: 11/06/2026 (for personal, quick record keeping)
+first push: 11/06/2026 (for personal, quick record keeping)\
 last push: 12/28/2026 (for personal, quick record keeping)
 
 Thank you for checking out my work. Don't know where to look? Go to: src/app.jsx
