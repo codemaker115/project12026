@@ -5,7 +5,7 @@ Hi, this is a simple project using the react library. Its purpose was to learn m
 In it, I ask the user to input their bodyweight, gym lift of choice (squat, bench, or deadlift), and their 1 rep max.
 With that information, I then tell the lifter some cool information about their lift! (Like how they compare against the world record for their lift of choice for their weight class)!
 
-Live Link: https://project12026.onrender.com
+Live Link: https://wrpercentcalculator.onrender.com
 
 See reactFeaturesLearned.txt to see what I learned.
 
