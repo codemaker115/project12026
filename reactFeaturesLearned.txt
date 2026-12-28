@@ -1,0 +1,4 @@
+Getting a decimal number from the user as input.
+Conditional rendering. (Toggle/button rendering).
+Simple functions not needing {} like components do in the parameter list.
+Cleanly splitting components and not cluttering the main function with code. 
